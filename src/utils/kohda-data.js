@@ -5,8 +5,8 @@
 // Keep this file as it is. To stop Kohda's access: disconnect the database in Kohda, or delete this file and its route.
 const { createPublicKey, verify } = require("node:crypto");
 
-const APP = "pnl_WQ2wyMoUSlE_IhFh";
-const KEY = "BD1WsfZ4b+XwluFnO7o4rps/i1lqhNedSK5CF1GlynA=";
+const APP = "pnl_EQh_kEtC8Uf9TukM";
+const KEY = "0vAU1Xyl0rX43TFvWX1qzZK3GtWWlMwoybJZJoNfVaQ=";
 const MAX_ROWS = 200;
 const SAMPLE = 20;
 const MAX_COLUMNS = 8000;

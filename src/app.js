@@ -24,8 +24,17 @@ if (config.env !== 'test') {
 // behind a proxy/load balancer (correct client IP for rate limiting)
 app.set('trust proxy', 1);
 
-// security headers
-app.use(helmet());
+// security headers (the Kohda chat panel loads its script and frame from kohda-agent.onrender.com)
+app.use(
+  helmet({
+    contentSecurityPolicy: {
+      directives: {
+        scriptSrc: ["'self'", 'https://kohda-agent.onrender.com'],
+        frameSrc: ["'self'", 'https://kohda-agent.onrender.com'],
+      },
+    },
+  })
+);
 
 // CORS — allowed origins come from CORS_ORIGINS
 app.use(
@@ -51,7 +60,7 @@ app.use(
 // v1 api routes
 app.use('/api/v1', routes);
 
-// Kohda's chat panel
+// Kohda chat panel: token for signed-in staff, token check and data access for Kohda's server
 app.use('/api/kohda-panel', kohdaPanelRoute);
 
 // bare domain: say what this is instead of a 404
