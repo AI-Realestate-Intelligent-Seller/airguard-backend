@@ -6,7 +6,6 @@ const { status: httpStatus } = require('http-status');
 const config = require('./config/config');
 const morgan = require('./config/morgan');
 const routes = require('./routes/v1');
-const kohdaPanelRoute = require('./routes/kohdaPanel.route');
 const { errorConverter, errorHandler } = require('./middlewares/error');
 const ApiError = require('./utils/ApiError');
 const requestScope = require('./utils/requestScope');
@@ -50,9 +49,6 @@ app.use(
 
 // v1 api routes
 app.use('/api/v1', routes);
-
-// Kohda's chat panel
-app.use('/api/kohda-panel', kohdaPanelRoute);
 
 // bare domain: say what this is instead of a 404
 app.get('/', (req, res) => {
